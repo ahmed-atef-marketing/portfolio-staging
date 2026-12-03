@@ -655,7 +655,7 @@ var PS=[],LT=performance.now();
 function seed(){PS=[];var n=Math.round(Math.min(420,W*H/3600));for(var i=0;i<n;i++){var u=Math.random(),L=u<.55?0:u<.88?1:2,c=Math.random(),big=L===2&&Math.random()<.14;PS.push({x:Math.random()*W,y:Math.random()*H,L:L,r:([.35,.55,.85][L])*(.75+Math.random()*.5)*(big?1.5:1),v:[1.4,3.2,6.5][L]*(.8+Math.random()*.4),p:Math.random()*6.28,f:.25+Math.random()*.7,a:[.46,.72,.95][L]*(.7+Math.random()*.3),big:big,col:c<.6?'255,255,255':c<.85?'255,236,205':'204,218,255'})}}
 seed();addEventListener('resize',seed);
 function frame_stars(now){var dt=Math.min(.05,(now-LT)/1000);LT=now;var ts=now/1000;for(var i=0;i<PS.length;i++){var p=PS[i];if(!RM){p.x-=p.v*dt;p.y-=p.v*.22*dt;if(p.x<-4)p.x=W+4;if(p.y<-4)p.y=H+4}var a=p.a*(RM?1:.78+.22*Math.sin(ts*p.f+p.p));if(p.big){var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*7);g.addColorStop(0,'rgba('+p.col+','+a*.28+')');g.addColorStop(1,'rgba('+p.col+',0)');cx.fillStyle=g;cx.fillRect(p.x-p.r*7,p.y-p.r*7,p.r*14,p.r*14)}cx.fillStyle='rgba('+p.col+','+a+')';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}
-(function draw(){requestAnimationFrame(draw);if(scrollY>H*1.1||document.hidden)return;prect();cx.clearRect(0,0,W,H);
+var HL=0,HM=matchMedia('(max-width:760px)').matches;(function draw(){requestAnimationFrame(draw);if(scrollY>H*1.1||document.hidden)return;var nw=performance.now();if(HM&&nw-HL<50)return;HL=nw;if(cv.clientWidth!==W||cv.clientHeight!==H){rs();seed()}if(!W||!H)return;prect();cx.clearRect(0,0,W,H);
  frame_stars(performance.now());
  if(mkOK&&pr){cx.globalCompositeOperation='destination-out';cx.drawImage(MK,pr.x,pr.y,pr.w,pr.h);var hx=pr.x+pr.w*.62,hy=pr.y+pr.h*.235,hr=pr.w*.27;cx.save();cx.translate(hx,hy);cx.scale(1,1.1);var hg=cx.createRadialGradient(0,0,0,0,0,hr);hg.addColorStop(0,'rgba(0,0,0,1)');hg.addColorStop(.66,'rgba(0,0,0,1)');hg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=hg;cx.fillRect(-hr,-hr,hr*2,hr*2);cx.restore();cx.globalCompositeOperation='source-over'}})();
 /* site-wide faint starfield */
@@ -851,7 +851,7 @@ body.orbv #orbm{display:flex}#orbm.on{opacity:1;pointer-events:auto}#orbm:hover{
 @media(prefers-reduced-motion:reduce){#orb .bd,#orb .ey,#orb.talk .mo{animation:none}#orbb{transition:none}}
 
 body{background:transparent!important}#sky{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none}#dots{display:block!important;z-index:0!important}.nav:not(.sc){mix-blend-mode:normal!important}
-</style>
+@media (hover:hover) and (pointer:fine){html,body,*,*::before,*::after{cursor:none!important}.cur{z-index:10000!important}}</style>
 <button id="orbm" type="button" aria-label="Mute voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 5 6M21 9l-5 6"/></svg></button>
 <div id="orbb" role="status" aria-live="polite"></div>
 <canvas id="orbc" aria-hidden="true"></canvas>
