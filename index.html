@@ -435,6 +435,7 @@ addEventListener('pagehide',top);var lk=true,t0=Date.now();addEventListener('scr
 .js .nav .me.show{opacity:1}
 .js .nav .me.big{transform:translate(0,var(--ty,70px)) scale(var(--s,2))}
 #lkc{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:40;pointer-events:none;transition:opacity .3s ease}
+@media(max-width:760px){.hero.bn{padding-top:clamp(44px,8.5vh,80px)}}
 .hero.bn .hero-meta{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
 .hero.bn.metashow .hero-meta{opacity:1;visibility:visible;transition:opacity .6s ease .25s,visibility 0s}
 #shint{position:fixed;left:var(--pad);bottom:26px;z-index:6;display:flex;align-items:center;gap:12px;font:400 12px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;color:#bdbdb6;transition:opacity .4s ease;animation:shin .8s ease .2s backwards}
@@ -759,7 +760,7 @@ var ready=false,armed=false;
 function padL(){return parseFloat(getComputedStyle(nav).paddingLeft)||24}
 function meTop(){return (nav.offsetHeight-me.offsetHeight)/2}
 var D=!reduce,pend=null,hint=null;if(D)hero.classList.add('bn');
-function topCfg(){var bw=me.querySelector('b').offsetWidth||99;if(mob()){var hm=document.querySelector('.hero-meta'),yy=hero.offsetTop+hm.offsetTop+4;return{S:Math.min(innerWidth*.68,420)/bw,y:Math.min(yy,innerHeight*.62)}}var S=Math.min(innerWidth*.40,620)/bw,hh=me.offsetHeight||38;S=Math.min(S,(innerHeight-120)*.5/hh);return{S:S,y:Math.round((innerHeight-hh*S)/2+16)}}
+function topCfg(){var bw=me.querySelector('b').offsetWidth||99;if(mob()){var hm=document.querySelector('.hero-meta'),yy=hero.offsetTop+hm.offsetTop+4;return{S:Math.min(innerWidth*.74,440)/bw,y:Math.min(yy,innerHeight*.62)}}var S=Math.min(innerWidth*.40,620)/bw,hh=me.offsetHeight||38;S=Math.min(S,(innerHeight-120)*.5/hh);return{S:S,y:Math.round((innerHeight-hh*S)/2+16)}}
 function topState(){var c=topCfg();me.style.setProperty('--s',c.S);me.style.setProperty('--ty',(c.y-meTop())+'px')}
 function setBig(on){if(on)topState();me.classList.toggle('big',on)}
 function onScroll(){if(!ready)return;var y=scrollY;if(y>20)window.__dn=true;else if(y<=2)window.__dn=false;var dn=!!window.__dn;setBig(!dn);if(D){hero.classList.toggle('metashow',dn);if(hint)hint.classList.toggle('off',dn);if(dn&&pend){var f=pend;pend=null;f()}}}
