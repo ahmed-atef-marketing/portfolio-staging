@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahmed Atef — Marketing Manager</title><meta name="robots" content="noindex,nofollow">
+<title>Ahmed Atef — Marketing Manager</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Ahmed Atef, marketing manager. Ten years of campaigns, exhibitions and events across Saudi Arabia and Egypt.">
 <meta name="theme-color" content="#09090A">
 <link rel="preload" as="image" href="img/hero3.webp?v=3" fetchpriority="high">
@@ -793,11 +794,52 @@ addEventListener('resize',function(){if(me.classList.contains('big'))topState()}
 function reveal(){me.classList.add('show')}
 window.__startIntro=function(introFn){
  if(reduce){reveal();hero.classList.add('go');introFn();ready=true;return}
- try{me.style.transition='none';topState();me.classList.add('big');void me.offsetWidth;me.classList.add('show','intro');hero.classList.add('go');
-  requestAnimationFrame(function(){me.style.transition=''});
-  setTimeout(function(){if(D){pend=introFn;hint=document.createElement('div');hint.id='shint';hint.setAttribute('aria-hidden','true');hint.innerHTML='<i></i>Scroll';document.body.appendChild(hint)}else introFn();ready=true;onScroll()},1100)
- }catch(e){D=false;hero.classList.remove('bn');reveal();hero.classList.add('go');introFn();ready=true}
-};
+ var fail=setTimeout(function(){D=false;hero.classList.remove('bn');reveal();hero.classList.add('go');introFn();ready=true},6000);
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
+ try{
+ var cfg=topCfg(),S=cfg.S,b=me.querySelector('b'),sm=me.querySelector('small');
+ var dpr=Math.min(2,devicePixelRatio||1);
+ var nW=b.getBoundingClientRect().width,bH=b.offsetHeight,smH=sm.offsetHeight,smT=sm.offsetTop,tot=me.offsetHeight;
+ var x0=padL(),y0=cfg.y;
+ var Wc=Math.ceil(nW*S)+6,Hc=Math.ceil(tot*S)+6;
+ var oc=document.createElement('canvas');oc.width=Wc;oc.height=Hc;var o=oc.getContext('2d');
+ var cs=getComputedStyle(b),fs=getComputedStyle(sm);
+ function line(txt,font,ls,baseY,col){o.font=font;if('letterSpacing' in o)o.letterSpacing=ls+'px';o.fillStyle=col;o.textBaseline='alphabetic';
+  if('letterSpacing' in o)o.fillText(txt,0,baseY);else{var x=0;for(var i=0;i<txt.length;i++){o.fillText(txt[i],x,baseY);x+=o.measureText(txt[i]).width+ls}}}
+ function base(font,lh){o.font=font;var m=o.measureText('H');var A=m.fontBoundingBoxAscent||m.actualBoundingBoxAscent,D=m.fontBoundingBoxDescent||0;return (lh-(A+D))/2+A}
+ var f1='800 '+(parseFloat(cs.fontSize)*S)+'px "Big Shoulders Display"',f2='400 '+(parseFloat(fs.fontSize)*S)+'px "Familjen Grotesk"';
+ var bl1=base(f1,bH*S),bl2=smT*S+base(f2,smH*S);
+ line('AHMED ATEF',f1,parseFloat(cs.letterSpacing)*S||0.03*22*S,bl1,'#fff');
+ var cn=document.createElement('canvas');
+ var img1=o.getImageData(0,0,Wc,Hc);
+ o.clearRect(0,0,Wc,Hc);
+ line('BUSINESS PORTFOLIO',f2,parseFloat(fs.letterSpacing)*S||0,bl2,'#fff');
+ var img2=o.getImageData(0,0,Wc,Hc);
+ var dots=[],W=innerWidth,H=innerHeight,PD=[],ph=hero.querySelector('.hero-photo');
+ try{var pr=ph.getBoundingClientRect(),cnt=mob()?2600:4200,pp=Math.max(5,Math.sqrt(pr.width*pr.height/cnt)),gw=Math.max(1,Math.floor(pr.width/pp)),gh=Math.max(1,Math.floor(pr.height/pp)),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;var sg=sc.getContext('2d');sg.drawImage(ph,0,0,gw,gh);var gd=sg.getImageData(0,0,gw,gh).data;
+  for(var gy=0;gy<gh;gy++)for(var gx=0;gx<gw;gx++){var q=(gy*gw+gx)*4,lum=(gd[q]*.3+gd[q+1]*.59+gd[q+2]*.11)/255;if(lum<.12)continue;var fy=(gy+.5)/gh,ma=mob()?(fy>.7?Math.max(0,1-(fy-.7)/.3):1):1;if(ma<.05)continue;
+   PD.push({tx:pr.left+(gx+.5)*pp,ty:pr.top+(gy+.5)*pp,sx:Math.random()*W,sy:Math.random()*H,r:pp*.5*Math.sqrt(lum)+.5,a:Math.min(1,.25+lum)*ma,d:Math.random()*.35,sw:(Math.random()-.5)*140})}}catch(_){PD=[]}
+ function sample(img,pitch,r,op){for(var y=pitch/2;y<Hc;y+=pitch)for(var x=pitch/2;x<Wc;x+=pitch){var a=img.data[((y|0)*Wc+(x|0))*4+3];if(a>110)dots.push({tx:x0+x,ty:y0+y,sx:Math.random()*W,sy:Math.random()*H,r:r,op:op,d:Math.random()*.35,sw:(Math.random()-.5)*120})}}
+ var p1=D?S*.8:Math.max(1.9,S*1.15);sample(img1,p1,p1*.4,1);
+ var p2=p1*.52;sample(img2,p2,p2*.42,.75);
+ var c=document.createElement('canvas');c.id='lkc';c.width=W*dpr;c.height=H*dpr;document.body.appendChild(c);
+ var cx=c.getContext('2d');cx.setTransform(dpr,0,0,dpr,0,0);
+ me.style.transition='none';topState();me.classList.add('big');void me.offsetWidth;hero.classList.add('go');
+ var T0=performance.now(),DUR=1150;
+ function ease(p){return 1-Math.pow(1-p,3)}
+ (function loop(now){var t=now-T0,k;cx.clearRect(0,0,W,H);
+  for(var i=0;i<dots.length;i++){var d=dots[i];k=Math.max(0,Math.min(1,(t/DUR-d.d)/.65));var e=ease(k);
+   var x=d.sx+(d.tx-d.sx)*e+Math.sin(k*3.1416)*d.sw,y=d.sy+(d.ty-d.sy)*e;
+   var rr=232+(243-232)*e,gg=168+(243-168)*e,bb=31+(238-31)*e;
+   cx.fillStyle='rgba('+(rr|0)+','+(gg|0)+','+(bb|0)+','+(d.op*(.35+.65*e))+')';cx.beginPath();cx.arc(x,y,d.r*(.6+.4*e),0,6.2832);cx.fill()}
+  for(var j=0;j<PD.length;j++){var q2=PD[j];k=Math.max(0,Math.min(1,(t/DUR-q2.d)/.65));var e2=ease(k);
+   var px=q2.sx+(q2.tx-q2.sx)*e2+Math.sin(k*3.1416)*q2.sw,py=q2.sy+(q2.ty-q2.sy)*e2;
+   cx.fillStyle='rgba('+((232+(236-232)*e2)|0)+','+((168+(236-168)*e2)|0)+','+((31+(232-31)*e2)|0)+','+(q2.a*(.3+.7*e2))+')';cx.beginPath();cx.arc(px,py,q2.r*(.6+.4*e2),0,6.2832);cx.fill()}
+  if(t<DUR+60)requestAnimationFrame(loop);else done()})(T0);
+ function done(){clearTimeout(fail);reveal();c.style.transition='opacity .45s ease';c.style.opacity=0;setTimeout(function(){c.remove()},500);
+  me.style.transition='';hero.classList.add('go');setTimeout(function(){if(D){pend=introFn;hint=document.createElement('div');hint.id='shint';hint.setAttribute('aria-hidden','true');hint.innerHTML='<i></i>Scroll';document.body.appendChild(hint)}else introFn();ready=true;onScroll()},150)}
+ }catch(e){clearTimeout(fail);D=false;hero.classList.remove('bn');reveal();hero.classList.add('go');introFn();ready=true}
+ })};
 })()</script>
 <style id="orbcss">
 #shint,.hero .scroll{display:none!important}
@@ -834,8 +876,8 @@ body.orbv #orbm{display:flex}#orbm.on{opacity:1;pointer-events:auto}#orbm:hover{
 body{background:transparent!important}#sky{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none}#dots{display:block!important;z-index:0!important}.nav:not(.sc){mix-blend-mode:normal!important}
 @media (hover:hover) and (pointer:fine){html,body,*,*::before,*::after{cursor:none!important}.cur{z-index:10000!important}}.brands{overflow:hidden!important;touch-action:pan-y;-webkit-user-select:none;user-select:none}.brands .track2{animation:none!important;will-change:transform;transform:translate3d(0,0,0)}.brands img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}.js .hero-photo{transition:none!important;transform-origin:50% 100%;aspect-ratio:1199/1312}
 .js .hero:not(.go) .hero-photo{opacity:0}
-.js .hero.go .hero-photo{animation:hpIn 1.05s cubic-bezier(.22,.8,.24,1) .05s both}
-@keyframes hpIn{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:none}}
+.js .hero.go .hero-photo{animation:hpIn .7s ease .85s both}
+@keyframes hpIn{from{opacity:0}to{opacity:1}}
 .js #dots{opacity:0;transition:opacity 1.3s ease .25s}.js .hero.go #dots{opacity:1}
 .js .nav .me.intro b{animation:nmIn .95s cubic-bezier(.22,.8,.24,1) .08s both}
 .js .nav .me.intro small{animation:nmIn .95s cubic-bezier(.22,.8,.24,1) .26s both}
