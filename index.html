@@ -807,8 +807,9 @@ function _prep(){
  function line(txt,font,ls,baseY,col){o.font=font;if('letterSpacing' in o)o.letterSpacing=ls+'px';o.fillStyle=col;o.textBaseline='alphabetic';
   if('letterSpacing' in o)o.fillText(txt,0,baseY);else{var x=0;for(var i=0;i<txt.length;i++){o.fillText(txt[i],x,baseY);x+=o.measureText(txt[i]).width+ls}}}
  function base(font,lh){o.font=font;var m=o.measureText('H');var A=m.fontBoundingBoxAscent||m.actualBoundingBoxAscent,D=m.fontBoundingBoxDescent||0;return (lh-(A+D))/2+A}
- var f1='800 '+(parseFloat(cs.fontSize)*S)+'px "Big Shoulders Display"',f2='400 '+(parseFloat(fs.fontSize)*S)+'px "Familjen Grotesk"';
- var bl1=base(f1,bH*S),bl2=smT*S+base(f2,smH*S);
+ var f1=cs.fontWeight+' '+(parseFloat(cs.fontSize)*S)+'px '+cs.fontFamily,f2=fs.fontWeight+' '+(parseFloat(fs.fontSize)*S)+'px '+fs.fontFamily;
+ function dbl(el){var m=document.createElement('span');m.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.appendChild(m);var y=m.getBoundingClientRect().bottom-me.getBoundingClientRect().top;el.removeChild(m);return y}
+ var bl1=dbl(b)*S,bl2=dbl(sm)*S;
  line('AHMED ATEF',f1,parseFloat(cs.letterSpacing)*S||0.03*22*S,bl1,'#fff');
  var cn=document.createElement('canvas');
  var img1=o.getImageData(0,0,Wc,Hc);
@@ -901,7 +902,7 @@ body{background:transparent!important}#sky{position:fixed;left:0;top:0;width:100
 .js .hero:not(.go) .hero-photo{opacity:0}
 .js .hero.go .hero-photo{animation:hpIn .85s ease-in-out .85s both}
 @keyframes hpIn{from{opacity:0}to{opacity:1}}
-@media(max-width:760px){.js .hero-photo{transform:scale(1.035);transform-origin:50% 30%;will-change:opacity,transform}.js .hero.go .hero-photo{transform:none;transition:transform 1s cubic-bezier(.2,.7,.2,1) .15s;animation:hpIn .9s ease-out .15s both}.hero.bn{padding-top:clamp(44px,calc(56px + (100svh - 700px)*.75),200px)}}
+@media(max-width:760px){.js .hero-photo{transform:scale(1.035);transform-origin:50% 30%;will-change:opacity,transform}.js .hero.go .hero-photo{transform:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .3s;animation:hpIn 1.1s ease-in-out .3s both}.hero.bn{padding-top:clamp(44px,calc(56px + (100svh - 700px)*.75),200px)}}
 .js #dots{opacity:0;transition:opacity 1.3s ease .25s}.js .hero.go #dots{opacity:1}
 .js .nav .me.intro b{animation:nmIn .95s cubic-bezier(.22,.8,.24,1) .08s both}
 .js .nav .me.intro small{animation:nmIn .95s cubic-bezier(.22,.8,.24,1) .26s both}
