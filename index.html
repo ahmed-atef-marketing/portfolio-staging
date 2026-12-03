@@ -645,7 +645,7 @@ function onScrollC(){if(mobile())return;var r=cpw.getBoundingClientRect(),tot=cp
 addEventListener('scroll',onScrollC,{passive:true});onScrollC();
 /* hero dots */
 var cv=$('#dots'),cx=cv.getContext('2d'),mx=-999,my=-999,W,H,dpr=Math.min(2,devicePixelRatio||1);
-var MK=new Image(),mkOK=false,pr=null,php=document.querySelector('.hero-photo');MK.onload=function(){mkOK=true};MK.src='img/hero3-mask.png?v=3';
+var MK=new Image(),mkOK=false,pr=null,php=document.querySelector('.hero-photo');MK.onload=function(){mkOK=true};MK.src='img/hero4-mask.png?v=4';
 function prect(){if(!php)return;var r=php.getBoundingClientRect(),c=cv.getBoundingClientRect();pr=r.width?{x:r.left-c.left,y:r.top-c.top,w:r.width,h:r.height}:null}
 function rs(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);prect()}
 rs();addEventListener('resize',rs);addEventListener('load',prect);if(php&&!php.complete)php.addEventListener('load',prect);setTimeout(prect,1500);
