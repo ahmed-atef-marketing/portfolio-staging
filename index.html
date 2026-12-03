@@ -883,7 +883,7 @@ function line(t,look,key){stopLine();var id=lid;
   ft=setInterval(function(){if(id!==lid)return clearInterval(ft);if(gotB&&sp)return;upto(Math.floor((Date.now()-t0)/step)+(sp?0:1));if(!sp&&n>=wt.length)fin()},60)}
  if(vOn&&!mute&&key&&!audioBad){
   A.onerror=function(){if(id===lid){audioBad=true;tts()}};A.onended=function(){if(id===lid)fin()};
-  A.src='audio2/'+key+'.mp3';var p=A.play();if(p&&p.catch)p.catch(function(){if(id===lid&&!audioBad)tts()});
+  A.src='audio3/'+key+'.mp3';var p=A.play();if(p&&p.catch)p.catch(function(){if(id===lid&&!audioBad)tts()});
   ft=setInterval(function(){if(id!==lid)return clearInterval(ft);var d=A.duration;if(d&&A.currentTime>0)tick(Math.min(1,(A.currentTime+.05)/Math.max(.2,d-.2)))},50)}
  else tts()}
 /* section tracking */
