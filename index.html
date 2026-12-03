@@ -848,7 +848,7 @@ body.orbv #orbm{display:flex}#orbm.on{opacity:1;pointer-events:auto}#orbm:hover{
 <button id="orb" type="button" aria-label="Guide: go to the next section"></button>
 <script>(function(){
 var o=document.getElementById('orb'),bb=document.getElementById('orbb'),om=document.getElementById('orbm'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var S=[['top','Hi. Tap me for a quick tour.','wink'],['about','More than ten years of marketing, across Saudi Arabia and Egypt.','smug'],['work','Selected projects. Keep scrolling to move through them.','surprised'],['cases','Three case studies, with the real numbers.','happy'],['shows','Shows and events I have delivered.','wink'],['process','How I work. Plan, produce, report.','smug'],['experience','Roles and results, most recent first.','happy'],['skills','The skills behind the work.','wink'],['contact','Let\u2019s talk. Email or call, in Arabic or English.','happy']];
+var S=[['top','Hi. Tap me for a quick tour.','wink'],['about','More than ten years of marketing, across Saudi Arabia and Egypt.','smug'],['work','Selected projects. Keep scrolling to move through them.','surprised'],['cases','Three case studies, with the real numbers.','happy'],['shows','Shows and events I have delivered.','wink'],['process','How I work. Plan, produce, report.','smug'],['experience','Roles and results, most recent first.','happy'],['education','Education: a degree in computer science.','happy'],['skills','The skills behind the work.','wink'],['certs','Courses and certifications. Each one opens its certificate.','wink'],['contact','Let\u2019s talk. Email or call, in Arabic or English.','happy']];
 var NUD=['Still here. Scroll on, I will follow.','The good stuff is further down.','Take your time. I am not going anywhere.'],WAKE='Oh, you are back.';
 var els=S.map(function(s){return s[0]=='top'?document.querySelector('.hero'):document.getElementById(s[0])});
 var anc=S.map(function(s){return s[0]=='top'?null:document.querySelector('#'+s[0]+' .kick')});
@@ -882,7 +882,7 @@ function line(t,look,key){stopLine();var id=lid;
   ft=setInterval(function(){if(id!==lid)return clearInterval(ft);if(gotB&&sp)return;upto(Math.floor((Date.now()-t0)/step)+(sp?0:1));if(!sp&&n>=wt.length)fin()},60)}
  if(vOn&&!mute&&key&&!audioBad){
   A.onerror=function(){if(id===lid){audioBad=true;tts()}};A.onended=function(){if(id===lid)fin()};
-  A.src='audio/'+key+'.mp3';var p=A.play();if(p&&p.catch)p.catch(function(){if(id===lid&&!audioBad)tts()});
+  A.src='audio2/'+key+'.mp3';var p=A.play();if(p&&p.catch)p.catch(function(){if(id===lid&&!audioBad)tts()});
   ft=setInterval(function(){if(id!==lid)return clearInterval(ft);var d=A.duration;if(d&&A.currentTime>0)tick(Math.min(1,(A.currentTime+.05)/Math.max(.2,d-.2)))},50)}
  else tts()}
 /* section tracking */
