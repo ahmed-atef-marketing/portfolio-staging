@@ -652,8 +652,8 @@ var gap=26,t=0;
 (function draw(){t+=.016;cx.clearRect(0,0,W,H);
  for(var y=gap/2;y<H;y+=gap)for(var x=gap/2;x<W;x+=gap){
   var d=Math.hypot(x-mx,y-my),near=0;
-  var base=.12+.08*Math.sin(x*.01+y*.013+t);
-  var a=Math.min(1,base+near*.9),s=1+near*3.2;
+  var base=.36+.16*Math.sin(x*.01+y*.013+t);
+  var a=Math.min(1,base+near*.9),s=1.6+near*3.2;
   cx.fillStyle=near>0.05?'rgba(232,168,31,'+a+')':'rgba(232,168,31,'+base+')';
   cx.beginPath();cx.arc(x,y,s,0,6.283);cx.fill()}
  requestAnimationFrame(draw)})();
