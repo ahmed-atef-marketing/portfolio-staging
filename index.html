@@ -778,7 +778,6 @@ window.__startIntro=function(introFn){
  if(reduce){reveal();hero.classList.add('go');introFn();ready=true;return}
  try{
   var bb=me.querySelector('b');if(!bb.querySelector('.l')){var tx=bb.textContent;bb.setAttribute('aria-label',tx);bb.innerHTML=tx.split('').map(function(ch,i){return '<span class="l" aria-hidden="true" style="--i:'+i+'">'+(ch===' '?'&nbsp;':ch)+'</span>'}).join('')}
-  var ph2=hero.querySelector('.hero-photo'),pr2=ph2.getBoundingClientRect(),hr2=hero.getBoundingClientRect(),bl=document.createElement('div');bl.id='bloom';bl.setAttribute('aria-hidden','true');bl.style.cssText='left:'+(pr2.left-hr2.left)+'px;top:'+(pr2.top-hr2.top)+'px;width:'+pr2.width+'px;height:'+pr2.height+'px';bl.innerHTML='<i></i><i></i><i></i>';hero.appendChild(bl);setTimeout(function(){bl.remove()},2600);
   me.style.transition='none';topState();me.classList.add('big','intro');void me.offsetWidth;reveal();hero.classList.add('go');
   requestAnimationFrame(function(){me.style.transition=''});
   setTimeout(function(){me.classList.remove('intro');if(D){pend=introFn;hint=document.createElement('div');hint.id='shint';hint.setAttribute('aria-hidden','true');hint.innerHTML='<i></i>Scroll';document.body.appendChild(hint)}else introFn();ready=true;onScroll()},2000)
@@ -822,22 +821,16 @@ body{background:transparent!important}#sky{position:fixed;left:0;top:0;width:100
 .js .hero:not(.go) .hero-photo{opacity:0}
 .js .hero.go .hero-photo{animation:hpIn .85s ease-in-out .85s both}
 @keyframes hpIn{from{opacity:0}to{opacity:1}}
-.js .hero-photo{transform:scale(1.035);transform-origin:50% 30%;will-change:opacity,transform}.js .hero.go .hero-photo{transform:none;transition:transform 1.2s cubic-bezier(.16,1,.3,1) .35s;animation:hpIn 1.1s cubic-bezier(.16,1,.3,1) .35s both}
+.js .hero-photo{transform:scale(.9);transform-origin:50% 85%;will-change:opacity,transform}.js .hero.go .hero-photo{transform:none;transition:transform 1.5s cubic-bezier(.16,1,.3,1) .3s;animation:hpIn 1.1s cubic-bezier(.16,1,.3,1) .3s both}
 @media(max-width:760px){.hero.bn{padding-top:clamp(44px,calc(56px + (100svh - 700px)*.75),200px)}}
 .js #dots{opacity:0;transition:opacity 1.3s ease .25s}.js .hero.go #dots{opacity:1}
 .js .nav .me .l{display:inline-block;white-space:pre}
 .js .nav .me.intro b{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .js .nav .me.intro .l{animation:lrise .7s cubic-bezier(.16,1,.3,1) calc(.35s + var(--i)*.035s) both}
 @keyframes lrise{from{transform:translateY(108%)}to{transform:none}}
-#bloom{position:absolute;z-index:2;pointer-events:none}
-#bloom i{position:absolute;display:block;opacity:0;will-change:opacity,transform;animation:smk 1.9s cubic-bezier(.3,.1,.3,1) .3s both}
-#bloom i:nth-child(1){left:-25%;top:-15%;width:150%;height:90%;background:radial-gradient(closest-side,rgba(214,214,220,.16),rgba(214,214,220,.07) 50%,rgba(214,214,220,0) 100%);--dx:5%;--dy:-4%}
-#bloom i:nth-child(2){left:-30%;top:15%;width:110%;height:80%;background:radial-gradient(closest-side,rgba(200,200,208,.14),rgba(200,200,208,.06) 50%,rgba(200,200,208,0) 100%);--dx:8%;--dy:-2%;animation-delay:.42s}
-#bloom i:nth-child(3){left:20%;top:30%;width:110%;height:75%;background:radial-gradient(closest-side,rgba(224,224,230,.13),rgba(224,224,230,.05) 50%,rgba(224,224,230,0) 100%);--dx:-8%;--dy:-5%;animation-delay:.54s}
-@keyframes smk{0%{opacity:0;transform:translate3d(0,0,0) scale(.92)}35%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(1.12)}}
 .js .nav .me.intro small{animation:nmIn .8s cubic-bezier(.16,1,.3,1) .75s both}
 @keyframes nmIn{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#bloom{display:none}.js .nav .me.intro .l,.js .hero.go .hero-photo,.js .nav .me.intro b,.js .nav .me.intro small{animation:none}.js #dots{transition:none}}
+@media(prefers-reduced-motion:reduce){.js .nav .me.intro .l,.js .hero.go .hero-photo,.js .nav .me.intro b,.js .nav .me.intro small{animation:none}.js #dots{transition:none}}
 </style>
 <button id="orbm" type="button" aria-label="Mute voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 5 6M21 9l-5 6"/></svg></button>
 <div id="orbb" role="status" aria-live="polite"></div>
