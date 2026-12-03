@@ -437,12 +437,12 @@ addEventListener('pagehide',top);var lk=true,t0=Date.now();addEventListener('scr
 #lkc{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:40;pointer-events:none;transition:opacity .3s ease}
 .hero.bn .hero-meta{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
 .hero.bn.metashow .hero-meta{opacity:1;visibility:visible;transition:opacity .6s ease .25s,visibility 0s}
-#shint{position:fixed;left:var(--pad);bottom:26px;z-index:6;display:flex;align-items:center;gap:12px;font:400 12px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;color:#bdbdb6;transition:opacity .4s ease;animation:shin .8s ease .2s both}
+#shint{position:fixed;left:var(--pad);bottom:26px;z-index:6;display:flex;align-items:center;gap:12px;font:400 12px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;color:#bdbdb6;transition:opacity .4s ease;animation:shin .8s ease .2s backwards}
 #shint.off{opacity:0;pointer-events:none}
 #shint i{display:block;width:1px;height:36px;background:#E8A81F;transform-origin:top;animation:shl 1.8s ease-in-out infinite}
 @keyframes shl{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @keyframes shin{from{opacity:0}to{opacity:1}}
-@media(max-width:760px){#shint{display:none}}
+@media(max-width:760px){#shint{bottom:22px}}
 @media(prefers-reduced-motion:reduce){.js .nav .me{opacity:1;transition:none}#lkc{display:none}#shint{display:none}}
 </style>
 <style id="spc">#about{padding-bottom:clamp(24px,3.6vw,56px)}#work{padding-top:clamp(56px,7.6vw,110px)}@media(max-width:760px){#about .stats{padding-top:64px}}</style>
@@ -758,11 +758,11 @@ var mob=function(){return innerWidth<761};
 var ready=false,armed=false;
 function padL(){return parseFloat(getComputedStyle(nav).paddingLeft)||24}
 function meTop(){return (nav.offsetHeight-me.offsetHeight)/2}
-var D=!reduce&&innerWidth>=761,pend=null,hint=null;if(D)hero.classList.add('bn');
-function topCfg(){if(mob())return{S:1.3,y:meTop()};var bw=me.querySelector('b').offsetWidth||99,S=Math.min(innerWidth*.40,620)/bw,hh=me.offsetHeight||38;S=Math.min(S,(innerHeight-120)*.5/hh);return{S:S,y:Math.round((innerHeight-hh*S)/2+16)}}
+var D=!reduce,pend=null,hint=null;if(D)hero.classList.add('bn');
+function topCfg(){var bw=me.querySelector('b').offsetWidth||99;if(mob()){var hm=document.querySelector('.hero-meta'),yy=hero.offsetTop+hm.offsetTop+4;return{S:Math.min(innerWidth*.68,420)/bw,y:Math.min(yy,innerHeight*.62)}}var S=Math.min(innerWidth*.40,620)/bw,hh=me.offsetHeight||38;S=Math.min(S,(innerHeight-120)*.5/hh);return{S:S,y:Math.round((innerHeight-hh*S)/2+16)}}
 function topState(){var c=topCfg();me.style.setProperty('--s',c.S);me.style.setProperty('--ty',(c.y-meTop())+'px')}
 function setBig(on){if(on)topState();me.classList.toggle('big',on)}
-function onScroll(){if(!ready)return;var dn=scrollY>20;setBig(!dn);if(D){hero.classList.toggle('metashow',dn);if(hint)hint.classList.toggle('off',dn);if(dn&&pend){var f=pend;pend=null;f()}}}
+function onScroll(){if(!ready)return;var y=scrollY;if(y>20)window.__dn=true;else if(y<=2)window.__dn=false;var dn=!!window.__dn;setBig(!dn);if(D){hero.classList.toggle('metashow',dn);if(hint)hint.classList.toggle('off',dn);if(dn&&pend){var f=pend;pend=null;f()}}}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',function(){if(me.classList.contains('big'))topState()});
 function reveal(){me.classList.add('show')}
