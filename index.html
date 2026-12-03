@@ -839,12 +839,11 @@ body{background:transparent!important}#sky{position:fixed;left:0;top:0;width:100
 .js .nav a.me:hover span{transform:none}
 @media(hover:hover) and (pointer:fine){
 .js .nav .me.big:not(.intro) b,.js .nav .me.big:not(.intro) small{transition:transform .65s var(--ease),opacity .4s ease,visibility 0s linear 0s}
-.js .nav .me.big:not(.intro) small{transition-delay:0s,0s,0s}
-.js .nav .me.big:not(.intro)[data-h] b,.js .nav .me.big:not(.intro)[data-h] small{opacity:0;visibility:hidden;transition:transform .65s var(--ease),opacity .4s ease,visibility 0s linear .65s}
+.js .nav .me.big:not(.intro)[data-h=sub] small,.js .nav .me.big:not(.intro)[data-h=name] b{opacity:0;visibility:hidden;transition:transform .65s var(--ease),opacity .4s ease,visibility 0s linear .65s}
 .js .nav .me.big:not(.intro)[data-h=sub] small{transform:translateY(90px)}
-.js .nav .me.big:not(.intro)[data-h=sub] b{transform:translateY(70px)}
+.js .nav .me.big:not(.intro)[data-h=sub] b{transform:translateY(10.25px)}
 .js .nav .me.big:not(.intro)[data-h=name] b{transform:translateY(-70px)}
-.js .nav .me.big:not(.intro)[data-h=name] small{transform:translateY(-60px)}}
+.js .nav .me.big:not(.intro)[data-h=name] small{transform:translateY(-10.25px)}}
 @media(prefers-reduced-motion:reduce){.js .nav .me.intro .l,.js .hero.go .hero-photo,.js .nav .me.intro b,.js .nav .me.intro small .l{animation:none}.js #dots{transition:none}}
 </style>
 <button id="orbm" type="button" aria-label="Mute voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 5 6M21 9l-5 6"/></svg></button>
