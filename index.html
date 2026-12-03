@@ -817,7 +817,7 @@ function _prep(){
  line('BUSINESS PORTFOLIO',f2,parseFloat(fs.letterSpacing)*S||0,bl2,'#fff');
  var img2=o.getImageData(0,0,Wc,Hc);
  var dots=[],W=innerWidth,H=innerHeight,PD=[],ph=hero.querySelector('.hero-photo');
- if(!mob())try{var pr=ph.getBoundingClientRect(),cnt=mob()?2000:3600,pp=Math.max(5,Math.sqrt(pr.width*pr.height/cnt)),gw=Math.max(1,Math.floor(pr.width/pp)),gh=Math.max(1,Math.floor(pr.height/pp)),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;var sg=sc.getContext('2d');sg.drawImage(ph,0,0,gw,gh);var gd=sg.getImageData(0,0,gw,gh).data;
+ if(0)try{var pr=ph.getBoundingClientRect(),cnt=mob()?2000:3600,pp=Math.max(5,Math.sqrt(pr.width*pr.height/cnt)),gw=Math.max(1,Math.floor(pr.width/pp)),gh=Math.max(1,Math.floor(pr.height/pp)),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;var sg=sc.getContext('2d');sg.drawImage(ph,0,0,gw,gh);var gd=sg.getImageData(0,0,gw,gh).data;
   for(var gy=0;gy<gh;gy++)for(var gx=0;gx<gw;gx++){var q=(gy*gw+gx)*4,lum=mob()?gd[q+3]/255*(gd[q]*.3+gd[q+1]*.59+gd[q+2]*.11)/255:(gd[q]*.3+gd[q+1]*.59+gd[q+2]*.11)/255;if(lum<.12)continue;var fy=(gy+.5)/gh,ma=mob()?(fy>.7?Math.max(0,1-(fy-.7)/.3):1):1;if(ma<.05)continue;
    PD.push({tx:pr.left+(gx+.5)*pp,ty:pr.top+(gy+.5)*pp,sx:Math.random()*W,sy:Math.random()*H,r:pp*.5*Math.sqrt(lum)+.5,a:Math.min(1,.25+lum)*ma,d:Math.random()*.35,sw:(Math.random()-.5)*140})}}catch(_){PD=[]}
  function sample(img,pitch,r,op){for(var y=pitch/2;y<Hc;y+=pitch)for(var x=pitch/2;x<Wc;x+=pitch){var a=img.data[((y|0)*Wc+(x|0))*4+3];if(a>110)dots.push({tx:x0+x,ty:y0+y,sx:Math.random()*W,sy:Math.random()*H,r:r,op:op,d:Math.random()*.35,sw:(Math.random()-.5)*120})}}
@@ -837,7 +837,7 @@ function _prep(){
   else str='rgba('+Math.round(232+4*ee)+','+Math.round(168+68*ee)+','+Math.round(31+201*ee)+','+(AL[g]*(.3+.7*ee)).toFixed(3)+')';
   FS.push(str)}
  var CNT=new Uint16Array(51),OFF=new Uint16Array(51);
- var T0=performance.now(),DUR=mob()?1500:1700,rv=0;
+ var T0=performance.now(),DUR=1500,rv=0;
  function ease(p){return 1-Math.pow(1-p,2.2)}
  c.style.willChange='opacity';
  function paint(now){var t=now-T0,i,k,e,r,x,y,g,gi,o,u=t/DUR;cx.clearRect(0,0,W,H);var gw=(u-.5)/.5;gw=gw<0?0:gw>1?1:gw;gw=gw*gw*(3-2*gw);
@@ -902,7 +902,8 @@ body{background:transparent!important}#sky{position:fixed;left:0;top:0;width:100
 .js .hero:not(.go) .hero-photo{opacity:0}
 .js .hero.go .hero-photo{animation:hpIn .85s ease-in-out .85s both}
 @keyframes hpIn{from{opacity:0}to{opacity:1}}
-@media(max-width:760px){.js .hero-photo{transform:scale(1.035);transform-origin:50% 30%;will-change:opacity,transform}.js .hero.go .hero-photo{transform:none;transition:transform 1.3s cubic-bezier(.2,.7,.2,1) .5s;animation:hpIn 1.2s ease-in-out .5s both}.hero.bn{padding-top:clamp(44px,calc(56px + (100svh - 700px)*.75),200px)}}
+.js .hero-photo{transform:scale(1.035);transform-origin:50% 30%;will-change:opacity,transform}.js .hero.go .hero-photo{transform:none;transition:transform 1.3s cubic-bezier(.2,.7,.2,1) .5s;animation:hpIn 1.2s ease-in-out .5s both}
+@media(max-width:760px){.hero.bn{padding-top:clamp(44px,calc(56px + (100svh - 700px)*.75),200px)}}
 .js #dots{opacity:0;transition:opacity 1.3s ease .25s}.js .hero.go #dots{opacity:1}
 .js .nav .me.intro b{animation:nmIn .95s cubic-bezier(.22,.8,.24,1) .08s both}
 .js .nav .me.intro small{animation:nmIn .95s cubic-bezier(.22,.8,.24,1) .26s both}
